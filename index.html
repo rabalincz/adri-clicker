@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="index.css">
+    <title>Adri Clicker</title>
+</head>
+<body>
+    <h1>Adrimbora clicker</h1>
+
+    <h2 id="score">Kliknutí: 0</h2>
+
+    <img
+        src="laskabrambora-removebg-preview.png"
+        id="adri"
+        onclick="clickAdri()"
+    >
+
+    <p id="message"></p>
+    <img
+        src="vector-doodle-flat-clipart-vector-sticker-smiling-heart-all-objects-are-repainted_921039-11498.avif"
+        id="vector"
+        >
+    <audio id="clickSound" src="driken5482-retro-coin-1-236677.mp3"></audio>
+    <script>
+
+        let score = 0;
+        let message = ""
+        function clickAdri() {
+            if (score >= 71) {
+            return;
+        }
+            score++;
+
+            const sound = document.getElementById("clickSound");
+            sound.currentTime = 0;
+            sound.volume = 0.05;
+            sound.play();
+
+            const adri = document.getElementById("adri");
+
+            adri.style.transform = "translateY(-10px) scale(1.2)";
+            setTimeout(() => {
+                adri.style.transform = "translateY(0) scale(1)";
+            }, 100);
+
+            document.getElementById("score").innerText = "Kliknutí: " + score;
+            switch(score) {
+                case 10:
+                    document.getElementById("message").innerText = "Mám"
+                    break;
+                case 20:
+                    document.getElementById("message").innerText += " tě"
+                    break;
+                case 30:
+                    document.getElementById("message").innerText += " rád"
+                    break;
+                case 40:
+                    document.getElementById("message").innerText += " ty"
+                    break;
+                case 50:
+                    document.getElementById("message").innerText += " moje"
+                    break;
+                case 60:
+                    document.getElementById("message").innerText += " brambůrko"
+                    break;
+                case 70:
+                    document.getElementById("message").innerText += " <3"
+                    break;
+                case 71:
+                    document.getElementById("vector").style.visibility = "visible";
+                    document.getElementById("adri").style.pointerEvents = "none";
+                    break;
+            }
+        }
+
+    </script>
+</body>
+</html>

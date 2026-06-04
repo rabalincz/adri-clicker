@@ -1,0 +1,32 @@
+body {
+    background-color: black;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+h1 {
+    color: #ff4d88
+}
+
+#adri {
+    width: 300px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+
+#adri:hover {
+    transform: scale(1.2);
+}
+
+#score {
+    color: #ffffff;
+}
+
+#message {
+    color: #ff4d88;
+}
+
+#vector {
+    visibility: hidden;
+}
